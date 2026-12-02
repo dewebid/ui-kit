@@ -1,0 +1,430 @@
+{
+  "$schema": "./schema/layout.schema.json",
+  "settings": {
+    "maxSiteWidth": 1900,
+    "contentAreaSpacing": 60,
+    "contentEdgeSpacing": 5,
+    "narrowContainerMaxWidth": 750,
+    "wideAlignmentOffset": 130
+  },
+  "blocks": {
+    "b_header": {
+      "name": "Header Utama",
+      "type": "component",
+      "componentKey": "HeaderBlock",
+      "components": [
+        "LogoBlock",
+        "SearchBar",
+        "UserAction"
+      ]
+    },
+    "b_sidebar": {
+      "name": "Sidebar Menu",
+      "type": "component",
+      "componentKey": "SidebarBlock",
+      "components": [
+        "SidebarNav",
+        "ProfileWidget"
+      ]
+    },
+    "b_content": {
+      "name": "Konten Utama",
+      "type": "component",
+      "componentKey": "ContentBlock",
+      "components": [
+        "PageContent",
+        "FooterInfo"
+      ]
+    },
+    "b_footer": {
+      "name": "Footer",
+      "type": "component",
+      "componentKey": "FooterBlock",
+      "components": [
+        "FooterInfo"
+      ]
+    },
+    "b_footer_links": {
+      "name": "Footer Links",
+      "type": "component",
+      "componentKey": "FooterLinksBlock",
+      "components": [
+        "FooterLinks",
+        "FooterSocial"
+      ]
+    },
+    "b_offcanvas_trigger": {
+      "name": "Toggle Off-Canvas",
+      "type": "component",
+      "componentKey": "OffCanvasTriggerBlock"
+    }
+  },
+  "presets": {
+    "default": {
+      "preset": "default",
+      "top": {
+        "sections": [
+          {
+            "id": "sec-migrated-top-default",
+            "container": {
+              "base": {
+                "type": "wrapper"
+              }
+            },
+            "items": [
+              {
+                "id": "t1",
+                "blockId": "b_header",
+                "grid": {
+                  "span": {
+                    "base": 12
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "main": {
+        "sections": [
+          {
+            "id": "sec-migrated-main-default",
+            "container": {
+              "base": {
+                "type": "wrapper"
+              }
+            },
+            "items": [
+              {
+                "id": "m1",
+                "blockId": "b_sidebar",
+                "grid": {
+                  "span": {
+                    "base": 12,
+                    "md": 3
+                  }
+                }
+              },
+              {
+                "id": "m2",
+                "blockId": "b_content",
+                "grid": {
+                  "span": {
+                    "base": 12,
+                    "md": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "bottom": {
+        "sections": []
+      }
+    },
+    "homepage": {
+      "preset": "homepage",
+      "top": {
+        "sections": [
+          {
+            "id": "sec-migrated-top-homepage",
+            "container": {
+              "base": {
+                "type": "full-width-wrapper"
+              }
+            },
+            "items": [
+              {
+                "id": "ht1",
+                "blockId": "b_header",
+                "grid": {
+                  "span": {
+                    "base": 12
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "main": {
+        "sections": [
+          {
+            "id": "sec-migrated-main-homepage",
+            "container": {
+              "base": {
+                "type": "wrapper"
+              }
+            },
+            "items": [
+              {
+                "id": "hm1",
+                "blockId": "b_content",
+                "grid": {
+                  "span": {
+                    "base": 12
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "bottom": {
+        "sections": [
+          {
+            "id": "sec-migrated-bottom-homepage",
+            "container": {
+              "base": {
+                "type": "full-width-wrapper"
+              }
+            },
+            "items": [
+              {
+                "id": "hb1",
+                "blockId": "b_footer",
+                "grid": {
+                  "span": {
+                    "base": 12,
+                    "md": 4
+                  }
+                }
+              },
+              {
+                "id": "hb2",
+                "blockId": "b_footer_links",
+                "grid": {
+                  "span": {
+                    "base": 12,
+                    "md": 8
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "layout1": {
+      "preset": "layout1",
+      "top": {
+        "sections": [
+          {
+            "id": "sec-migrated-top-homepage",
+            "container": {
+              "base": {
+                "type": "full-width-wrapper"
+              }
+            },
+            "items": [
+              {
+                "id": "item-f5c80c0d-2bda-4dcb-8559-6c97ffeab076",
+                "blockId": "b_offcanvas_trigger",
+                "grid": {
+                  "span": {
+                    "base": 2,
+                    "lg": 2,
+                    "md": 1
+                  },
+                  "visible": {
+                    "base": true,
+                    "lg": false
+                  }
+                },
+                "settings": {
+                  "targetSectionId": "left-drawer"
+                }
+              },
+              {
+                "id": "ht1",
+                "blockId": "b_header",
+                "grid": {
+                  "span": {
+                    "base": 10,
+                    "lg": 12,
+                    "md": 11
+                  },
+                  "visible": {
+                    "base": true,
+                    "lg": true,
+                    "md": true
+                  }
+                }
+              }
+            ],
+            "offcanvasOnMobile": false,
+            "offcanvasOnTablet": false
+          }
+        ]
+      },
+      "main": {
+        "sections": [
+          {
+            "id": "sec-65d308df-e219-4244-ae5f-4c43d53f50c2",
+            "name": "",
+            "container": {
+              "base": {
+                "type": "wrapper"
+              }
+            },
+            "items": [
+              {
+                "id": "item-1bde3173-b5ec-43db-8e5e-a21a9671f50f",
+                "blockId": "b_sidebar",
+                "grid": {
+                  "span": {
+                    "base": 12
+                  }
+                }
+              }
+            ],
+            "offcanvasOnMobile": true,
+            "offcanvasPosition": "left",
+            "offcanvasOnTablet": true,
+            "visible": {
+              "base": true,
+              "lg": false
+            }
+          },
+          {
+            "id": "sec-migrated-main-homepage",
+            "container": {
+              "base": {
+                "type": "wrapper"
+              }
+            },
+            "items": [
+              {
+                "id": "hm1",
+                "blockId": "b_content",
+                "grid": {
+                  "span": {
+                    "base": 12,
+                    "lg": 9
+                  },
+                  "visible": {
+                    "base": true,
+                    "lg": true
+                  }
+                }
+              },
+              {
+                "id": "item-98ee929c-25d4-4b70-9b65-6f6f296b69a8",
+                "blockId": "b_sidebar",
+                "grid": {
+                  "span": {
+                    "base": 12,
+                    "lg": 3
+                  },
+                  "visible": {
+                    "base": false,
+                    "md": false,
+                    "lg": true
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "bottom": {
+        "sections": [
+          {
+            "id": "sec-migrated-bottom-homepage",
+            "container": {
+              "base": {
+                "type": "full-width-wrapper"
+              }
+            },
+            "items": [
+              {
+                "id": "hb1",
+                "blockId": "b_footer",
+                "grid": {
+                  "span": {
+                    "base": 12,
+                    "md": 4
+                  }
+                }
+              },
+              {
+                "id": "hb2",
+                "blockId": "b_footer_links",
+                "grid": {
+                  "span": {
+                    "base": 12,
+                    "md": 8
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "blog": {
+      "preset": "blog",
+      "top": {
+        "sections": [
+          {
+            "id": "sec-migrated-top-blog",
+            "container": {
+              "base": {
+                "type": "wrapper"
+              }
+            },
+            "items": [
+              {
+                "id": "bt1",
+                "blockId": "b_header",
+                "grid": {
+                  "span": {
+                    "base": 12
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "main": {
+        "sections": [
+          {
+            "id": "sec-migrated-main-blog",
+            "container": {
+              "base": {
+                "type": "wrapper"
+              }
+            },
+            "items": [
+              {
+                "id": "bm1",
+                "blockId": "b_content",
+                "grid": {
+                  "span": {
+                    "base": 12,
+                    "md": 8
+                  }
+                }
+              },
+              {
+                "id": "bm2",
+                "blockId": "b_sidebar",
+                "grid": {
+                  "span": {
+                    "base": 12,
+                    "md": 4
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "bottom": {
+        "sections": []
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "$schema": "./schema/font.schema.json",
+  "elements": {
+    "base": {
+      "family": "Inter, sans-serif",
+      "size": "14px",
+      "weight": "400"
+    },
+    "h1": {
+      "family": "Inter, sans-serif",
+      "size": "40px",
+      "weight": "700"
+    },
+    "h2": {
+      "family": "Inter, sans-serif",
+      "size": "32px",
+      "weight": "600"
+    },
+    "h3": {
+      "family": "Inter, sans-serif",
+      "size": "24px",
+      "weight": "600"
+    },
+    "h4": {
+      "family": "Inter, sans-serif",
+      "size": "20px",
+      "weight": "600"
+    },
+    "h5": {
+      "family": "Inter, sans-serif",
+      "size": "18px",
+      "weight": "500"
+    },
+    "h6": {
+      "family": "Inter, sans-serif",
+      "size": "16px",
+      "weight": "500"
+    },
+    "small-text": {
+      "family": "Inter, sans-serif",
+      "size": "12px",
+      "weight": "400"
+    },
+    "large-text": {
+      "family": "Inter, sans-serif",
+      "size": "18px",
+      "weight": "400"
+    },
+    "logo": {
+      "family": "Inter, sans-serif",
+      "size": "24px",
+      "weight": "800"
+    },
+    "button": {
+      "family": "Inter, sans-serif",
+      "size": "13px",
+      "weight": "500"
+    },
+    "quote": {
+      "family": "Georgia, serif",
+      "size": "16px",
+      "weight": "400"
+    },
+    "pullquote": {
+      "family": "Georgia, serif",
+      "size": "24px",
+      "weight": "400"
+    },
+    "code": {
+      "family": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+      "size": "13px",
+      "weight": "400"
+    },
+    "caption": {
+      "family": "Inter, sans-serif",
+      "size": "12px",
+      "weight": "500"
+    }
+  }
+}

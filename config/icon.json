@@ -1,0 +1,40 @@
+{
+  "$schema": "./schema/icon.schema.json",
+  "theme": {
+    "close": "close",
+    "add": "plus",
+    "remove": "minus",
+    "edit": "pencil",
+    "delete": "trash",
+    "copy": "copy",
+    "search": "search",
+    "settings": "settings",
+    "menu": "moreHorizontal",
+    "user": "user",
+    "dashboard": "home",
+    "home": "user",
+    "document": "home",
+    "folder": "folder",
+    "logout": "logOut",
+    "back": "chevronLeft",
+    "forward": "chevronRight",
+    "up": "chevronUp",
+    "down": "chevronDown",
+    "success": "statusSuccess",
+    "error": "statusError",
+    "warning": "statusWarning",
+    "info": "statusInfo"
+  },
+  "elements": {
+    "modalClose": "close",
+    "sidebarToggle": "forward",
+    "accordionExpand": "down",
+    "accordionCollapse": "up",
+    "alertSuccess": "success",
+    "alertError": "error",
+    "alertWarning": "warning",
+    "alertInfo": "info",
+    "inputClear": "close",
+    "selectDropdown": "down"
+  }
+}

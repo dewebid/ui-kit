@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Deweb UI Kit - Font Configuration",
+  "type": "object",
+  "properties": {
+    "elements": {
+      "type": "object",
+      "description": "Konfigurasi font untuk role spesifik (h1, base, logo, dll)",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "family": {
+            "type": "string",
+            "description": "Font family, misal: 'Inter, sans-serif' atau 'Metrify'",
+            "examples": [
+              "Inter, sans-serif",
+              "Arial, sans-serif",
+              "Metrify",
+              "Metrify Ultrawide",
+              "Default Family"
+            ]
+          },
+          "size": {
+            "type": "string",
+            "description": "Ukuran font dalam satuan valid CSS, misal: '16px' atau '1.5rem'",
+            "examples": [
+              "12px", "14px", "16px", "18px", "20px",
+              "24px", "30px", "32px", "40px"
+            ]
+          },
+          "weight": {
+            "type": "string",
+            "description": "Ketebalan font, misal: '400', '700', atau 'bold'",
+            "enum": [
+              "100", "200", "300", "400", "500", "600",
+              "700", "800", "900", "normal", "bold"
+            ]
+          }
+        },
+        "required": ["family", "size", "weight"]
+      }
+    }
+  }
+}

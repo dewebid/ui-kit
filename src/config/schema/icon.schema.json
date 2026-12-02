@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Deweb UI Kit - Icon Configuration",
+  "type": "object",
+  "properties": {
+    "theme": {
+      "type": "object",
+      "description": "Mapping tema icon global ke Base Icon",
+      "additionalProperties": {
+        "type": "string",
+        "description": "Pilih dari Base Icon yang tersedia di UI Kit",
+        "enum": [
+          "mail", "link", "lock", "hash", "text", "color", "chevronLeft",
+          "chevronRight", "chevronUp", "chevronDown", "arrowLeft", "arrowRight",
+          "arrowUp", "arrowDown", "plus", "minus", "close", "check", "search",
+          "moreHorizontal", "statusSuccess", "statusError", "statusWarning",
+          "statusInfo", "user", "home", "fileText", "settings", "logOut",
+          "pencil", "copy", "trash", "folder"
+        ]
+      }
+    },
+    "elements": {
+      "type": "object",
+      "description": "Mapping elemen spesifik ke tema icon atau Base Icon",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  }
+}

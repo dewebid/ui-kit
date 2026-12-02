@@ -1,0 +1,104 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Deweb UI Kit - Color Configuration",
+  "type": "object",
+  "properties": {
+    "brand": {
+      "type": "object",
+      "description": "Hex color codes untuk brand utama (color_1 s/d color_10)"
+    },
+    "theme": {
+      "type": "object",
+      "description": "Mapping slot tema (primary, success, dll) ke Base Color atau Brand Color",
+      "additionalProperties": {
+        "type": "string",
+        "enum": [
+          "color_1",
+          "color_2",
+          "color_3",
+          "color_4",
+          "color_5",
+          "color_6",
+          "color_7",
+          "color_8",
+          "color_9",
+          "color_10",
+          "red",
+          "orange",
+          "amber",
+          "yellow",
+          "lime",
+          "green",
+          "emerald",
+          "teal",
+          "cyan",
+          "sky",
+          "blue",
+          "indigo",
+          "violet",
+          "purple",
+          "fuchsia",
+          "pink",
+          "rose",
+          "gray-lighter",
+          "gray-light",
+          "low-light"
+        ]
+      }
+    },
+    "elements": {
+      "type": "object",
+      "description": "Mapping warna untuk elemen spesifik (sidebar, ring, input, tooltip, loading, tab, datetime, filter, dll)",
+      "additionalProperties": {
+        "type": "string",
+        "enum": [
+          "primary",
+          "secondary",
+          "success",
+          "warning",
+          "danger",
+          "info",
+          "tooltip",
+          "loading",
+          "tab",
+          "datetime",
+          "filter",
+          "skeleton",
+          "color_1",
+          "color_2",
+          "color_3",
+          "color_4",
+          "color_5",
+          "color_6",
+          "color_7",
+          "color_8",
+          "color_9",
+          "color_10",
+          "gray-lighter",
+          "gray-light",
+          "low-light",
+          "gray-text",
+          "light",
+          "red",
+          "blue",
+          "green",
+          "amber"
+        ]
+      }
+    },
+    "gradients": {
+      "type": "object",
+      "description": "Daftar preset gradasi (2-stop atau 3-stop) yang merujuk ke theme/brand/base colors",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "direction": { "type": "string" },
+          "from": { "type": "string" },
+          "via": { "type": "string" },
+          "to": { "type": "string" }
+        },
+        "required": ["from", "to"]
+      }
+    }
+  }
+}

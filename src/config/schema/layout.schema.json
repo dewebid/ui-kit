@@ -1,0 +1,156 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Deweb UI Kit - Layout Configuration",
+  "type": "object",
+  "properties": {
+    "settings": {
+      "type": "object",
+      "description": "Global Layout Settings -- dipakai Container (wrapper/full-width-wrapper/full-width/custom) di seluruh Zone/Section, bukan per-instance",
+      "properties": {
+        "maxSiteWidth": { "type": "number", "description": "Lebar maksimum situs dalam px" },
+        "contentAreaSpacing": { "type": "number", "description": "Jarak vertikal antara area konten utama dan header/footer, dalam px" },
+        "contentEdgeSpacing": { "type": "number", "description": "Jarak horizontal antara area konten dan tepi layar, dalam vw" },
+        "narrowContainerMaxWidth": { "type": "number", "description": "Lebar maksimum untuk struktur narrow-width, dalam px" },
+        "wideAlignmentOffset": { "type": "number", "description": "Offset untuk elemen dengan alignment 'wide', dalam px" }
+      },
+      "required": ["maxSiteWidth", "contentAreaSpacing", "contentEdgeSpacing", "narrowContainerMaxWidth", "wideAlignmentOffset"]
+    },
+    "blocks": {
+      "type": "object",
+      "description": "Registry definisi Block (unit atom layout) -- nama, type ('component'/'html'), componentKey/html. Isi Block type 'component' bisa berupa Widget (Component React matang siap-pakai, mis. SliderBlock/LoginFormBlock) yang didaftarkan lewat setBlockComponents().",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "description": "Nama tampilan block" },
+          "type": { "type": "string", "enum": ["component", "html"] },
+          "componentKey": { "type": "string", "description": "Wajib kalau type: 'component' -- key Widget di block registry (setBlockComponents)" },
+          "html": { "type": "string", "description": "Wajib kalau type: 'html' -- HTML mentah" },
+          "components": { "type": "array", "items": { "type": "string" }, "description": "Label komponen anak, dekoratif untuk preview builder" }
+        },
+        "required": ["name", "type"]
+      }
+    },
+    "presets": {
+      "type": "object",
+      "description": "Preset Layout tersimpan -- tiap key nama preset, isinya LayoutSchema (top/main/bottom/offcanvas)",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "preset": { "type": "string" },
+          "top": { "$ref": "#/$defs/layoutZone" },
+          "main": { "$ref": "#/$defs/layoutZone" },
+          "bottom": { "$ref": "#/$defs/layoutZone" },
+          "offcanvas": {
+            "$ref": "#/$defs/layoutZone",
+            "description": "Struktur IDENTIK dengan Zone lain (banyak Section, tiap Section Container sendiri) -- bedanya tiap Section di sini bisa punya offcanvasPosition sendiri (sisi drawer muncul), DynamicLayout merender tiap Section sebagai drawer terpisah, bukan inline di alur <main>."
+          }
+        },
+        "required": ["preset"]
+      }
+    }
+  },
+  "$defs": {
+    "responsiveNumber": {
+      "type": "object",
+      "properties": {
+        "base": { "type": "number" },
+        "sm": { "type": "number" },
+        "md": { "type": "number" },
+        "lg": { "type": "number" },
+        "xl": { "type": "number" }
+      },
+      "required": ["base"]
+    },
+    "responsiveBoolean": {
+      "type": "object",
+      "description": "Kontrol tampil/sembunyi per breakpoint, mobile-first cascade -- true/undefined = tampil (default), false = sembunyi mulai breakpoint ini sampai di-override lagi di breakpoint lebih besar.",
+      "properties": {
+        "base": { "type": "boolean" },
+        "sm": { "type": "boolean" },
+        "md": { "type": "boolean" },
+        "lg": { "type": "boolean" },
+        "xl": { "type": "boolean" }
+      },
+      "required": ["base"]
+    },
+    "blockAlign": {
+      "type": "string",
+      "enum": ["left", "center", "right", "justify", "auto"]
+    },
+    "responsiveContainerSetting": {
+      "type": "object",
+      "description": "type selalu ada, customWidthPx HANYA relevan saat type === 'custom' (lebar konten manual per-instance, px -- BUKAN dari maxSiteWidth global).",
+      "properties": {
+        "base": { "$ref": "#/$defs/containerSetting" },
+        "sm": { "$ref": "#/$defs/containerSetting" },
+        "md": { "$ref": "#/$defs/containerSetting" },
+        "lg": { "$ref": "#/$defs/containerSetting" },
+        "xl": { "$ref": "#/$defs/containerSetting" }
+      },
+      "required": ["base"]
+    },
+    "containerSetting": {
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["wrapper", "full-width-wrapper", "full-width", "custom"] },
+        "customWidthPx": { "type": "number" }
+      },
+      "required": ["type"]
+    },
+    "layoutItem": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "blockId": { "type": "string", "description": "Referensi key di blocks (BlockDefinition/Widget registry)" },
+        "grid": {
+          "type": "object",
+          "properties": {
+            "span": { "$ref": "#/$defs/responsiveNumber" },
+            "order": { "$ref": "#/$defs/responsiveNumber" },
+            "align": {
+              "type": "object",
+              "properties": {
+                "base": { "$ref": "#/$defs/blockAlign" },
+                "sm": { "$ref": "#/$defs/blockAlign" },
+                "md": { "$ref": "#/$defs/blockAlign" },
+                "lg": { "$ref": "#/$defs/blockAlign" },
+                "xl": { "$ref": "#/$defs/blockAlign" }
+              }
+            },
+            "visible": { "$ref": "#/$defs/responsiveBoolean" }
+          },
+          "required": ["span"]
+        },
+        "settings": {
+          "type": "object",
+          "description": "Konfigurasi spesifik per-instance untuk block ini (misal: targetSectionId untuk trigger off-canvas)."
+        }
+      },
+      "required": ["id", "blockId", "grid"]
+    },
+    "layoutSection": {
+      "type": "object",
+      "description": "Grup Block dalam 1 Zone, SATU-SATUNYA tempat Container/backgroundColor nempel -- Zone sendiri murni struktural.",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "description": "Nama Section, di-slugify jadi HTML id saat render (fallback ke id kalau kosong)" },
+        "backgroundColor": { "type": "string", "description": "Warna latar section (hex/CSS color), opsional -- dirender di div outer yang lebar-nya mengikuti Container type." },
+        "container": { "$ref": "#/$defs/responsiveContainerSetting" },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/layoutItem" } },
+        "offcanvasPosition": { "type": "string", "enum": ["left", "right", "top", "bottom"], "description": "Sisi drawer muncul -- HANYA relevan kalau Section ini ada di dalam Zone offcanvas." },
+        "offcanvasOnMobile": { "type": "boolean", "description": "Flag independen (bukan cascade) -- Section ini dipindah ke drawer Off Canvas mulai breakpoint mobile (base)." },
+        "offcanvasOnTablet": { "type": "boolean", "description": "Flag independen (bukan cascade) -- Section ini dipindah ke drawer Off Canvas khusus breakpoint md (Tablet)." },
+        "visible": { "$ref": "#/$defs/responsiveBoolean", "description": "Kontrol tampil/sembunyi SELURUH Section per breakpoint (cascade mobile-first, beda kasus dari offcanvasOnMobile/Tablet)." }
+      },
+      "required": ["id", "container", "items"]
+    },
+    "layoutZone": {
+      "type": "object",
+      "description": "MURNI struktural -- tidak punya Container/backgroundColor/items sendiri. SETIAP Block WAJIB berada di dalam 1 Section, Zone cuma wadah berisi Section-Section.",
+      "properties": {
+        "sections": { "type": "array", "items": { "$ref": "#/$defs/layoutSection" }, "description": "Grup Section, tiap Section punya Container sendiri" }
+      },
+      "required": ["sections"]
+    }
+  }
+}

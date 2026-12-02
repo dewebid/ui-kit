@@ -1,0 +1,38 @@
+{
+  "$schema": "./schema/color.schema.json",
+  "brand": {
+    "color_1": "#3377bb",
+    "color_2": "#12375c",
+    "color_3": "#bbd1f6",
+    "color_4": "#eff3fb",
+    "color_5": "#1a3052ff"
+  },
+  "theme": {
+    "primary": "color_1",
+    "secondary": "color_2",
+    "accent": "color_3",
+    "muted": "gray-lighter",
+    "success": "green",
+    "warning": "yellow",
+    "danger": "red",
+    "info": "sky"
+  },
+  "elements": {
+    "foreground": "auto",
+    "background": "gray-lighter",
+    "border": "gray-light",
+    "border-field-low": "gray-lighter",
+    "border-field-normal": "gray-light",
+    "border-field-high": "gray",
+    "border-hover": "auto",
+    "card": "light",
+    "datetime": "primary",
+    "filter": "primary",
+    "input": "primary-lighter",
+    "loading": "primary",
+    "sidebar": "secondary",
+    "skeleton": "gray-light",
+    "tab": "primary",
+    "tooltip": "light"
+  }
+}

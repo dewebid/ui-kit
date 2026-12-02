@@ -1,0 +1,79 @@
+{
+  "$schema": "./schema/color.schema.json",
+  "brand": {
+    "color-1": "#3377bb",
+    "color-2": "#12375c",
+    "color-3": "#bbd1f6",
+    "color-4": "#eff3fb",
+    "color-5": "#1a3052ff"
+  },
+  "theme": {
+    "primary": "color-1",
+    "secondary": "color-2",
+    "accent": "color-3",
+    "muted": "gray-lighter",
+    "success": "green",
+    "warning": "gold",
+    "danger": "red",
+    "info": "blue"
+  },
+  "elements": {
+    "foreground": "auto",
+    "background": "light-lightest",
+    "border": "gray-lighter",
+    "border-field-low": "gray-lighter",
+    "border-field-normal": "gray-light",
+    "border-field-high": "gray",
+    "border-hover": "auto",
+    "card": "light",
+    "datetime": "primary",
+    "filter": "primary",
+    "input": "light-lighter",
+    "loading": "primary",
+    "sidebar": "secondary",
+    "skeleton": "gray-light",
+    "tab": "primary",
+    "tooltip": "light"
+  },
+  "gradients": {
+    "primary": {
+      "direction": "135deg",
+      "from": "primary",
+      "to": "accent"
+    },
+    "aurora": {
+      "direction": "135deg",
+      "from": "indigo",
+      "via": "purple",
+      "to": "pink"
+    },
+    "brand": {
+      "direction": "135deg",
+      "from": "color-2",
+      "via": "color-1",
+      "to": "color-3"
+    },
+    "sunset": {
+      "direction": "to-tr",
+      "from": "warning",
+      "via": "rose",
+      "to": "danger"
+    },
+    "ocean": {
+      "direction": "135deg",
+      "from": "sky",
+      "via": "teal",
+      "to": "indigo"
+    },
+    "emerald": {
+      "direction": "to-r",
+      "from": "emerald",
+      "to": "cyan"
+    },
+    "subtle": {
+      "direction": "180deg",
+      "from": "card",
+      "to": "muted"
+    }
+  }
+}

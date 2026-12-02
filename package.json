@@ -1,0 +1,444 @@
+{
+  "name": "@deweb/ui-kit",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test ./test ./src",
+    "build": "bun run scripts/build.ts"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./motion": {
+      "types": "./src/lib/theme/motion.ts",
+      "default": "./src/lib/theme/motion.ts"
+    },
+    "./components": {
+      "types": "./src/entries/components.ts",
+      "default": "./src/entries/components.ts"
+    },
+    "./components/button": {
+      "types": "./src/entries/button.ts",
+      "default": "./src/entries/button.ts"
+    },
+    "./components/select-card": {
+      "types": "./src/entries/select-card.ts",
+      "default": "./src/entries/select-card.ts"
+    },
+    "./components/accordion": {
+      "types": "./src/entries/accordion.ts",
+      "default": "./src/entries/accordion.ts"
+    },
+    "./components/alert": {
+      "types": "./src/entries/alert.ts",
+      "default": "./src/entries/alert.ts"
+    },
+    "./components/badge": {
+      "types": "./src/entries/badge.ts",
+      "default": "./src/entries/badge.ts"
+    },
+    "./components/breadcrumb": {
+      "types": "./src/entries/breadcrumb.ts",
+      "default": "./src/entries/breadcrumb.ts"
+    },
+    "./components/card": {
+      "types": "./src/entries/card.ts",
+      "default": "./src/entries/card.ts"
+    },
+    "./components/chart": {
+      "types": "./src/entries/chart.ts",
+      "default": "./src/entries/chart.ts"
+    },
+    "./components/code": {
+      "types": "./src/components/ui/code.tsx",
+      "default": "./src/components/ui/code.tsx"
+    },
+    "./components/dashboard/dataview": {
+      "import": "./src/entries/dashboard/dataview.ts",
+      "types": "./src/entries/dashboard/dataview.ts",
+      "default": "./src/entries/dashboard/dataview.ts"
+    },
+    "./components/dashboard/pageformview": {
+      "import": "./src/entries/dashboard/pageformview.ts",
+      "types": "./src/entries/dashboard/pageformview.ts",
+      "default": "./src/entries/dashboard/pageformview.ts"
+    },
+    "./components/data-table": {
+      "types": "./src/entries/data-table.ts",
+      "default": "./src/entries/data-table.ts"
+    },
+    "./components/date-time-picker": {
+      "types": "./src/entries/date-time-picker.ts",
+      "default": "./src/entries/date-time-picker.ts"
+    },
+    "./components/dropdown": {
+      "types": "./src/entries/dropdown.ts",
+      "default": "./src/entries/dropdown.ts"
+    },
+    "./components/filter-bar": {
+      "types": "./src/components/ui/filter-bar.tsx",
+      "default": "./src/components/ui/filter-bar.tsx"
+    },
+    "./components/error-state": {
+      "types": "./src/entries/error-state.ts",
+      "default": "./src/entries/error-state.ts"
+    },
+    "./components/favorite-button": {
+      "types": "./src/entries/favorite-button.ts",
+      "default": "./src/entries/favorite-button.ts"
+    },
+    "./components/font": {
+      "types": "./src/entries/font.ts",
+      "default": "./src/entries/font.ts"
+    },
+    "./components/form-advanced": {
+      "types": "./src/entries/form-advanced.ts",
+      "default": "./src/entries/form-advanced.ts"
+    },
+    "./components/form": {
+      "types": "./src/entries/form.ts",
+      "default": "./src/entries/form.ts"
+    },
+    "./components/heading": {
+      "types": "./src/entries/heading.ts",
+      "default": "./src/entries/heading.ts"
+    },
+    "./components/input": {
+      "types": "./src/entries/input.ts",
+      "default": "./src/entries/input.ts"
+    },
+    "./components/lazy-load": {
+      "types": "./src/entries/lazy-load.ts",
+      "default": "./src/entries/lazy-load.ts"
+    },
+    "./components/list": {
+      "types": "./src/entries/list.ts",
+      "default": "./src/entries/list.ts"
+    },
+    "./components/loading": {
+      "types": "./src/entries/loading.ts",
+      "default": "./src/entries/loading.ts"
+    },
+    "./components/menu": {
+      "types": "./src/entries/menu.ts",
+      "default": "./src/entries/menu.ts"
+    },
+    "./components/modal": {
+      "types": "./src/entries/modal.ts",
+      "default": "./src/entries/modal.ts"
+    },
+    "./components/drawer": {
+      "types": "./src/entries/drawer.ts",
+      "default": "./src/entries/drawer.ts"
+    },
+    "./components/skeletons": {
+      "types": "./src/entries/skeletons.ts",
+      "default": "./src/entries/skeletons.ts"
+    },
+    "./components/table": {
+      "types": "./src/entries/table.ts",
+      "default": "./src/entries/table.ts"
+    },
+    "./components/tabs": {
+      "types": "./src/entries/tabs.ts",
+      "default": "./src/entries/tabs.ts"
+    },
+    "./components/theme-styler": {
+      "types": "./src/entries/theme-styler.ts",
+      "default": "./src/entries/theme-styler.ts"
+    },
+    "./components/toast": {
+      "types": "./src/entries/toast.ts",
+      "default": "./src/entries/toast.ts"
+    },
+    "./components/surface": {
+      "types": "./src/entries/surface.ts",
+      "default": "./src/entries/surface.ts"
+    },
+    "./layout": {
+      "types": "./src/entries/layout.ts",
+      "default": "./src/entries/layout.ts"
+    },
+    "./product": {
+      "types": "./src/entries/product.ts",
+      "default": "./src/entries/product.ts"
+    },
+    "./assets/*": "./src/assets/*",
+    "./components/document": {
+      "types": "./src/entries/document.ts",
+      "default": "./src/entries/document.ts"
+    },
+    "./css/*": "./css/*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dewebid/ui-kit.git"
+  },
+  "peerDependencies": {
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-router-dom": "^7.18.1",
+    "@heroicons/react": "^2.2.0",
+    "@deweb/dev-kit": "*"
+  },
+  "peerDependenciesMeta": {
+    "@heroicons/react": {
+      "optional": true
+    },
+    "@deweb/dev-kit": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@radix-ui/react-slot": "^1.3.3",
+    "ace-builds": "^1.44.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "dompurify": "^3.4.13",
+    "embla-carousel-autoplay": "^8.6.0",
+    "embla-carousel-react": "^8.6.0",
+    "html-react-parser": "^6.1.5",
+    "lucide-react": "^1.26.0",
+    "react-colorful": "^5.8.0",
+    "react-syntax-highlighter": "^16.1.1",
+    "react-use-measure": "^2.1.7",
+    "recharts": "^3.10.1",
+    "sonner": "^2.0.7",
+    "tailwind-merge": "^3.6.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.14",
+    "@types/dompurify": "^3.2.0",
+    "@types/jsdom": "^30.0.0",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@types/react-syntax-highlighter": "^15.5.13",
+    "jsdom": "^30.0.1",
+    "typescript": "~6.0.2"
+  },
+  "license": "MIT",
+  "homepage": "https://ui.deweb.id",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "css",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js",
+        "default": "./dist/index.js"
+      },
+      "./motion": {
+        "types": "./dist/lib/theme/motion.d.ts",
+        "import": "./dist/lib/theme/motion.js",
+        "default": "./dist/lib/theme/motion.js"
+      },
+      "./components": {
+        "types": "./dist/entries/components.d.ts",
+        "import": "./dist/entries/components.js",
+        "default": "./dist/entries/components.js"
+      },
+      "./components/button": {
+        "types": "./dist/entries/button.d.ts",
+        "import": "./dist/entries/button.js",
+        "default": "./dist/entries/button.js"
+      },
+      "./components/select-card": {
+        "types": "./dist/entries/select-card.d.ts",
+        "import": "./dist/entries/select-card.js",
+        "default": "./dist/entries/select-card.js"
+      },
+      "./components/accordion": {
+        "types": "./dist/entries/accordion.d.ts",
+        "import": "./dist/entries/accordion.js",
+        "default": "./dist/entries/accordion.js"
+      },
+      "./components/alert": {
+        "types": "./dist/entries/alert.d.ts",
+        "import": "./dist/entries/alert.js",
+        "default": "./dist/entries/alert.js"
+      },
+      "./components/badge": {
+        "types": "./dist/entries/badge.d.ts",
+        "import": "./dist/entries/badge.js",
+        "default": "./dist/entries/badge.js"
+      },
+      "./components/breadcrumb": {
+        "types": "./dist/entries/breadcrumb.d.ts",
+        "import": "./dist/entries/breadcrumb.js",
+        "default": "./dist/entries/breadcrumb.js"
+      },
+      "./components/card": {
+        "types": "./dist/entries/card.d.ts",
+        "import": "./dist/entries/card.js",
+        "default": "./dist/entries/card.js"
+      },
+      "./components/chart": {
+        "types": "./dist/entries/chart.d.ts",
+        "import": "./dist/entries/chart.js",
+        "default": "./dist/entries/chart.js"
+      },
+      "./components/code": {
+        "types": "./dist/components/ui/code.d.ts",
+        "import": "./dist/components/ui/code.js",
+        "default": "./dist/components/ui/code.js"
+      },
+      "./components/dashboard/dataview": {
+        "types": "./dist/entries/dashboard/dataview.d.ts",
+        "import": "./dist/entries/dashboard/dataview.js",
+        "default": "./dist/entries/dashboard/dataview.js"
+      },
+      "./components/dashboard/pageformview": {
+        "types": "./dist/entries/dashboard/pageformview.d.ts",
+        "import": "./dist/entries/dashboard/pageformview.js",
+        "default": "./dist/entries/dashboard/pageformview.js"
+      },
+      "./components/data-table": {
+        "types": "./dist/entries/data-table.d.ts",
+        "import": "./dist/entries/data-table.js",
+        "default": "./dist/entries/data-table.js"
+      },
+      "./components/date-time-picker": {
+        "types": "./dist/entries/date-time-picker.d.ts",
+        "import": "./dist/entries/date-time-picker.js",
+        "default": "./dist/entries/date-time-picker.js"
+      },
+      "./components/dropdown": {
+        "types": "./dist/entries/dropdown.d.ts",
+        "import": "./dist/entries/dropdown.js",
+        "default": "./dist/entries/dropdown.js"
+      },
+      "./components/filter-bar": {
+        "types": "./dist/components/ui/filter-bar.d.ts",
+        "import": "./dist/components/ui/filter-bar.js",
+        "default": "./dist/components/ui/filter-bar.js"
+      },
+      "./components/error-state": {
+        "types": "./dist/entries/error-state.d.ts",
+        "import": "./dist/entries/error-state.js",
+        "default": "./dist/entries/error-state.js"
+      },
+      "./components/favorite-button": {
+        "types": "./dist/entries/favorite-button.d.ts",
+        "import": "./dist/entries/favorite-button.js",
+        "default": "./dist/entries/favorite-button.js"
+      },
+      "./components/font": {
+        "types": "./dist/entries/font.d.ts",
+        "import": "./dist/entries/font.js",
+        "default": "./dist/entries/font.js"
+      },
+      "./components/form-advanced": {
+        "types": "./dist/entries/form-advanced.d.ts",
+        "import": "./dist/entries/form-advanced.js",
+        "default": "./dist/entries/form-advanced.js"
+      },
+      "./components/form": {
+        "types": "./dist/entries/form.d.ts",
+        "import": "./dist/entries/form.js",
+        "default": "./dist/entries/form.js"
+      },
+      "./components/heading": {
+        "types": "./dist/entries/heading.d.ts",
+        "import": "./dist/entries/heading.js",
+        "default": "./dist/entries/heading.js"
+      },
+      "./components/input": {
+        "types": "./dist/entries/input.d.ts",
+        "import": "./dist/entries/input.js",
+        "default": "./dist/entries/input.js"
+      },
+      "./components/lazy-load": {
+        "types": "./dist/entries/lazy-load.d.ts",
+        "import": "./dist/entries/lazy-load.js",
+        "default": "./dist/entries/lazy-load.js"
+      },
+      "./components/list": {
+        "types": "./dist/entries/list.d.ts",
+        "import": "./dist/entries/list.js",
+        "default": "./dist/entries/list.js"
+      },
+      "./components/loading": {
+        "types": "./dist/entries/loading.d.ts",
+        "import": "./dist/entries/loading.js",
+        "default": "./dist/entries/loading.js"
+      },
+      "./components/menu": {
+        "types": "./dist/entries/menu.d.ts",
+        "import": "./dist/entries/menu.js",
+        "default": "./dist/entries/menu.js"
+      },
+      "./components/modal": {
+        "types": "./dist/entries/modal.d.ts",
+        "import": "./dist/entries/modal.js",
+        "default": "./dist/entries/modal.js"
+      },
+      "./components/drawer": {
+        "types": "./dist/entries/drawer.d.ts",
+        "import": "./dist/entries/drawer.js",
+        "default": "./dist/entries/drawer.js"
+      },
+      "./components/skeletons": {
+        "types": "./dist/entries/skeletons.d.ts",
+        "import": "./dist/entries/skeletons.js",
+        "default": "./dist/entries/skeletons.js"
+      },
+      "./components/table": {
+        "types": "./dist/entries/table.d.ts",
+        "import": "./dist/entries/table.js",
+        "default": "./dist/entries/table.js"
+      },
+      "./components/tabs": {
+        "types": "./dist/entries/tabs.d.ts",
+        "import": "./dist/entries/tabs.js",
+        "default": "./dist/entries/tabs.js"
+      },
+      "./components/theme-styler": {
+        "types": "./dist/entries/theme-styler.d.ts",
+        "import": "./dist/entries/theme-styler.js",
+        "default": "./dist/entries/theme-styler.js"
+      },
+      "./components/toast": {
+        "types": "./dist/entries/toast.d.ts",
+        "import": "./dist/entries/toast.js",
+        "default": "./dist/entries/toast.js"
+      },
+      "./components/surface": {
+        "types": "./dist/entries/surface.d.ts",
+        "import": "./dist/entries/surface.js",
+        "default": "./dist/entries/surface.js"
+      },
+      "./layout": {
+        "types": "./dist/entries/layout.d.ts",
+        "import": "./dist/entries/layout.js",
+        "default": "./dist/entries/layout.js"
+      },
+      "./product": {
+        "types": "./dist/entries/product.d.ts",
+        "import": "./dist/entries/product.js",
+        "default": "./dist/entries/product.js"
+      },
+      "./assets/*": "./src/assets/*",
+      "./components/document": {
+        "types": "./dist/entries/document.d.ts",
+        "import": "./dist/entries/document.js",
+        "default": "./dist/entries/document.js"
+      },
+      "./css/*": "./css/*"
+    }
+  }
+}

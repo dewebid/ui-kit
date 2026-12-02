@@ -1,0 +1,107 @@
+import { FormRoot as BaseForm } from './form-context'
+import { Label } from './label'
+import { Input } from './input'
+import {
+    Textarea,
+    SelectNative,
+    Checkbox,
+    CheckboxIndicator,
+    Radio,
+    RadioIndicator,
+    Switch,
+    MultiSelect,
+    SelectGroup,
+    FilterSelection,
+    NumberRangeInput,
+    PhoneInput,
+    InputErrorText,
+    InputPassword,
+    InputEmail,
+    InputNumber,
+    InputCurrency,
+    InputAlphanumeric,
+    InputColor,
+    InputUrl,
+    RangeSlider,
+    DualRangeSlider,
+    StepSlider,
+    FileInput,
+    FileInputMultiple,
+    TagInput,
+    PrefixInput,
+} from './form'
+import {
+    Select,
+    SelectInput,
+    RadioCard,
+    CheckboxCard,
+    SelectPill,
+    PillList,
+    SelectColor,
+} from './form-advanced'
+import {
+    InputDate,
+    InputDateRange,
+    InputTime,
+    InputTimeRange,
+    InputDateTime,
+    InputYear,
+    InputMonth,
+} from './date-time-picker'
+import { InputCode } from './input-code'
+import { InputGrid } from './input-grid'
+import { SelectCard } from './select-card'
+
+/**
+ * Namespace Form dengan compound subkomponen untuk mempermudah auto-suggestion & grouping.
+ * Didefinisikan di file terpisah (form-compound) untuk menghindari circular dependency
+ * antara form-context dengan Input/Textarea/Select.
+ */
+export const Form = Object.assign(BaseForm, {
+    Label,
+    Input,
+    Textarea,
+    Select,
+    SelectInput,
+    SelectNative,
+    SelectGroup,
+    SelectCard,
+    SelectPill,
+    PillList,
+    SelectColor,
+    MultiSelect,
+    Password: InputPassword,
+    Email: InputEmail,
+    Number: InputNumber,
+    Currency: InputCurrency,
+    Alphanumeric: InputAlphanumeric,
+    Url: InputUrl,
+    Phone: PhoneInput,
+    Code: InputCode,
+    Date: InputDate,
+    DateRange: InputDateRange,
+    Time: InputTime,
+    TimeRange: InputTimeRange,
+    DateTime: InputDateTime,
+    Year: InputYear,
+    Month: InputMonth,
+    Checkbox,
+    CheckboxIndicator,
+    CheckboxCard,
+    Radio,
+    RadioIndicator,
+    RadioCard,
+    Switch,
+    File: FileInput,
+    Files: FileInputMultiple,
+    Color: InputColor,
+    Slider: RangeSlider,
+    DualSlider: DualRangeSlider,
+    StepSlider,
+    NumberRange: NumberRangeInput,
+    Grid: InputGrid,
+    Tag: TagInput,
+    Prefix: PrefixInput,
+    FilterSelection,
+    ErrorText: InputErrorText,
+})

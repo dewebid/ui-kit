@@ -1,0 +1,92 @@
+{
+  "$schema": "./schema/icon.schema.json",
+  "packs": {
+    "pack_1": "lucide",
+    "pack_2": "heroicons",
+    "pack_3": "fontawesome",
+    "iconify": "https://api.iconify.design"
+  },
+  "scales": {
+    "xs": 12,
+    "sm": 14,
+    "md": 16,
+    "lg": 20,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 40
+  },
+  "theme": {
+    "close": "close",
+    "add": "plus",
+    "remove": "minus",
+    "edit": "pencil",
+    "delete": "trash",
+    "copy": "copy",
+    "search": "search",
+    "settings": "settings",
+    "menu": "moreHorizontal",
+    "user": "user",
+    "dashboard": "home",
+    "home": "home",
+    "document": "fileText",
+    "folder": "folder",
+    "logout": "logOut",
+    "back": "chevronLeft",
+    "forward": "chevronRight",
+    "up": "chevronUp",
+    "down": "chevronDown",
+    "mail": "mail",
+    "link": "link",
+    "lock": "lock",
+    "success": "statusSuccess",
+    "error": "statusError",
+    "warning": "statusWarning",
+    "info": "statusInfo"
+  },
+  "elements": {
+    "modalClose": "close",
+    "sidebarToggle": "forward",
+    "accordionExpand": "down",
+    "accordionCollapse": "up",
+    "alertSuccess": "success",
+    "alertError": "error",
+    "alertWarning": "warning",
+    "alertInfo": "info",
+    "inputClear": "close",
+    "inputEmail": "mail",
+    "inputPassword": "lock",
+    "inputUrl": "link",
+    "selectDropdown": "down"
+  },
+  "presets": {
+    "lucide": {
+      "name": "Lucide Clean (Bawaan)",
+      "defaultPack": "lucide",
+      "theme": {
+        "mail": "mail",
+        "link": "link",
+        "settings": "settings",
+        "close": "close"
+      }
+    },
+    "heroicons_cdn": {
+      "name": "Heroicons Outline (CDN)",
+      "defaultPack": "https://api.iconify.design/heroicons",
+      "theme": {
+        "mail": "https://api.iconify.design/heroicons:envelope.svg",
+        "link": "https://api.iconify.design/heroicons:link.svg",
+        "settings": "https://api.iconify.design/heroicons:cog-6-tooth.svg",
+        "close": "https://api.iconify.design/heroicons:x-mark.svg"
+      }
+    },
+    "mixed_trio": {
+      "name": "Creative Mixed Trio",
+      "theme": {
+        "mail": "https://api.iconify.design/heroicons:envelope.svg",
+        "link": "https://api.iconify.design/fa6-solid:link.svg",
+        "settings": "settings",
+        "close": "close"
+      }
+    }
+  }
+}

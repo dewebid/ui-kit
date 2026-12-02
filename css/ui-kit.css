@@ -1,0 +1,901 @@
+/*
+ * Deweb UI Kit -- shared design tokens + keyframes.
+ * SOURCE OF TRUTH -- edit di sini, lalu jalankan sync-ui-kit.sh untuk
+ * menyalin ke deweb-portal-admin & deweb-portal-web. Lihat README.md.
+ *
+ * Diimport lewat @import "../../deweb-ui-kit/css/ui-kit.css" di index.css
+ * masing-masing project, SEBELUM aturan project-specific (mis. dashboard
+ * drag keyframes di admin yang tidak relevan untuk client).
+ */
+
+@custom-variant dark (&:where(.deweb-dark-scope, .deweb-dark-scope *));
+
+@theme {
+   --font-sans: var(--font-body, 'Inter', system-ui, sans-serif);
+   --font-heading: var(--font-heading, 'Plus Jakarta Sans', system-ui, sans-serif);
+   --font-serif: var(--font-accent, 'Playfair Display', Georgia, serif);
+   --font-mono: var(--font-mono, 'JetBrains Mono', monospace);
+   --text-2xs: 0.65rem;
+   --text-2xs--line-height: 0.85rem;
+   --default-transition-duration: var(--motion-speed, var(--ui-animation-speed, 200ms));
+   --default-transition-timing-function: var(--motion-ease, var(--ui-animation-timing, cubic-bezier(0.16, 1, 0.3, 1)));
+
+      /* Box tokens mapped to dynamic CSS variables */
+   --radius-sm: var(--ui-radius-sm, 6px);
+   --radius-md: var(--ui-radius-md, 8px);
+   --radius-lg: var(--ui-radius-lg, 12px);
+   --radius-xl: var(--ui-radius-xl, 16px);
+
+   --shadow-sm: var(--ui-shadow-sm, 0 1px 2px 0 rgb(0 0 0 / 0.06));
+   --shadow-md: var(--ui-shadow-md, 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06));
+   --shadow-lg: var(--ui-shadow-lg, 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.06));
+--shadow-high-lg: 0 20px 28px -6px rgb(0 0 0 / 0.16), 0 8px 10px -6px rgb(0 0 0 / 0.10);
+
+   /* Border contrast tokens (low, normal, high) have been moved to dynamic JS engine in color.json */
+
+   /* Layout & Brand colors di-inject secara dinamis oleh lib/color/config.ts di runtime
+     (JS-first). Nilai di bawah ini WAJIB tetap ada di @theme agar Tailwind men-generate
+     utility class (seperti bg-background, text-foreground), dan ini juga berfungsi sebagai
+     fallback sebelum JS berjalan. */
+   --color-background: #fafafa;
+   --color-foreground: #18181b;
+   --color-card: #ffffff;
+   --color-card-foreground: #18181b;
+   --color-border: #e4e4e7;
+   --color-input: var(--ui-border-input, #d4d4d8);
+   --color-tooltip: #ffffff;
+   --color-tooltip-foreground: #18181b;
+   --color-loading: #3377bb;
+   --color-loading-foreground: #ffffff;
+   /* Component color resmi -- didaftarkan di deweb-ui.json (elements.skeleton =
+     "gray-light", SAMA alias dengan --color-border) supaya skeleton punya
+     referensi warna sendiri lewat sistem token, bukan pinjam token lain yang
+     maknanya beda (mis. border-field-normal) atau hex hardcode lepas. Lihat
+     src/lib/color/types.ts (ThemeColorKey) untuk daftar lengkap component color. */
+   --color-skeleton: #e4e4e7;
+   --color-skeleton-foreground: #18181b;
+   --color-tab: #3377bb;
+   --color-tab-foreground: #ffffff;
+   --color-datetime: #3377bb;
+   --color-datetime-foreground: #ffffff;
+   --color-filter: #3377bb;
+   --color-filter-foreground: #ffffff;
+
+   --color-primary: #3377bb;
+   --color-primary-foreground: #ffffff;
+   --color-primary-safe: #1d5b96;
+   --color-secondary: #f4f4f5;
+   --color-secondary-foreground: #18181b;
+   --color-hover: color-mix(in srgb, var(--color-foreground) 5%, transparent);
+}
+
+/* 
+ * Deweb UI Kit Auto-Contrast Fallback 
+ * :where() digunakan agar specificity-nya 0. Artinya, jika developer 
+ * secara eksplisit memakai class teks lain (misal: text-red-500), 
+ * Tailwind class tersebut akan dengan mudah menimpa auto-contrast ini.
+ */
+:where(.bg-primary) {
+   color: var(--color-primary-foreground);
+}
+
+:where(.bg-secondary) {
+   color: var(--color-secondary-foreground);
+}
+
+:where(.bg-success) {
+   color: var(--color-success-foreground);
+}
+
+:where(.bg-warning) {
+   color: var(--color-warning-foreground);
+}
+
+:where(.bg-danger) {
+   color: var(--color-danger-foreground);
+}
+
+:where(.bg-info) {
+   color: var(--color-info-foreground);
+}
+
+:where(.bg-danger) {
+   color: var(--color-danger-foreground);
+}
+
+@theme {
+   --color-brand: #3377bb;
+   --color-brand-dark: #2a6299;
+   --color-muted: #f4f4f5;
+   --color-muted-light: color-mix(in srgb, var(--color-muted) 50%, transparent);
+   --color-muted-foreground: #71717a;
+   --color-accent: #f4f4f5;
+   --color-accent-foreground: #18181b;
+   --color-danger: #dc2626;
+   --color-danger-foreground: #fef2f2;
+
+   /* success/warning/danger/info -- dipertahankan untuk backward-compat & class utilities.
+     Nilainya SAMA PERSIS dengan tingkat "asli" di palet semantik. */
+   --color-success: #16a34a;
+   --color-success-foreground: #ffffff;
+   --color-warning: #ffe135;
+   --color-warning-foreground: #18181b;
+   --color-danger: #ef4444;
+   --color-danger-foreground: #ffffff;
+   --color-destructive: var(--color-danger);
+   --color-destructive-foreground: var(--color-danger-foreground);
+   --color-info: #2563eb;
+   --color-info-foreground: #ffffff;
+
+   --color-ring: #a1a1aa;
+
+   /* Sidebar (dark, sesuai CMS Dashboard.dc.html) */
+   --color-sidebar: #18181b;
+   --color-sidebar-foreground: #fafafa;
+   --color-sidebar-border: #27272a;
+   --color-sidebar-accent: #27272a;
+   
+   /* Sidebar Dimensions */
+   --sidebar-menu-height: 36px;
+   --sidebar-sub-menu-height: 32px;
+   --sidebar-icon-size: 18px;
+   --sidebar-icon-sub-size: 14px;
+   --sidebar-text-size: 13px;
+   --sidebar-text-sub-size: 13px;
+   --sidebar-indent: 18px;
+
+   --color-purple-dimmy: #faf5ff;
+   --color-purple: #9333ea;
+   --color-purple-text: #7e22ce;
+}
+
+html {
+   /* Reservasi lebar scrollbar permanen -- tanpa ini, saat Modal buka
+     Headless UI menyuntik inline style `overflow: hidden; padding-right: Npx`
+     langsung ke <html> untuk kunci scroll body. Itu MENIMPA `overflow-y`
+     apapun yang di-set lewat CSS class (inline style menang, `scrollbar-
+     gutter: stable` jadi tidak berlaku karena overflow bukan scroll/auto
+     lagi saat itu) -- viewport jadi lebih lebar pas modal terbuka, dan
+     modal ber-`justify-center` (bottom/top slide) kelihatan "geser"/goyang
+     horizontal di tengah animasi karena titik tengahnya ikut bergeser.
+     Root cause ditemukan 2026-07-27.
+     Fix: paksa overflow-y & scrollbar-gutter dengan !important supaya
+     TIDAK BISA ditimpa inline style Headless UI. */
+   overflow-y: scroll !important;
+   scrollbar-gutter: stable !important;
+   /* Headless UI TETAP menghitung & menyuntik `padding-right: Npx` (kompensasi
+     scrollbar) terpisah dari mekanisme di atas -- begitu scrollbar-gutter
+     SUDAH mereservasi ruang itu sendiri, padding-right tambahan dari
+     Headless UI jadi DOUBLE-COMPENSATION: konten bergeser ekstra ke kiri
+     tiap kali Modal buka/tutup (dilaporkan 2026-07-27: "body kerasa
+     bergeser, tidak diam"). Netralkan dengan !important -- gutter sendirian
+     sudah cukup untuk menjaga lebar viewport konstan. */
+   padding-right: 0px !important;
+}
+
+/* Persis dari Design/CMS Dashboard.dc.html -- scrollbar tipis (4px),
+   transparan by default, baru terlihat abu-abu saat hover area yang bisa
+   di-scroll. Tanpa ini scrollbar pakai default browser (tebal ~15-17px,
+   selalu terlihat) yang jauh lebih "berat" dari referensi, terutama
+   kentara di sidebar Pages Kit (Panel & Portal) yang sempit. Ditemukan
+   2026-07-27 saat Pages Kit dibandingkan langsung dengan referensi asli.
+   CATATAN: warna thumb referensi asli (#e4e4e7/#d4d4d8) diperkuat ke
+   #a1a1aa/#71717a -- kontras terlalu rendah di atas card putih, nyaris tak
+   kelihatan sama sekali walau CSS-nya sudah persis sama (dilaporkan
+   2026-07-27 lewat demo box Component Kit § Scrollbar). */
+::-webkit-scrollbar {
+   width: 4px;
+   height: 4px;
+}
+
+::-webkit-scrollbar-track {
+   background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+   background: transparent;
+   border-radius: 8px;
+}
+
+*:hover::-webkit-scrollbar-thumb {
+   background: #a1a1aa;
+}
+
+::-webkit-scrollbar-thumb:hover {
+   background: #71717a;
+}
+
+body {
+   margin: 0;
+   font-family: var(--font-body, var(--font-sans));
+   font-size: var(--font-base-size, clamp(13px, 10px + 0.156vw, 14.5px));
+   line-height: 1.5;
+   background: var(--color-background);
+   color: var(--color-foreground);
+   -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+   font-family: var(--font-heading, var(--font-body, var(--font-sans)));
+}
+
+@layer base {
+   h1 {
+      font-size: var(--font-size-2xl, clamp(28px, 22px + 0.35vw, 34px));
+      font-weight: 700;
+      line-height: 1.25;
+   }
+   h2 {
+      font-size: var(--font-size-xl, clamp(22px, 18px + 0.25vw, 25px));
+      font-weight: 700;
+      line-height: 1.3;
+   }
+   h3 {
+      font-size: var(--font-size-lg, clamp(17px, 13px + 0.2vw, 19px));
+      font-weight: 600;
+      line-height: 1.35;
+   }
+   /* Normalisasi tag native <code> agar ringkas dan kontras tinggi di semua tema */
+   code:not(pre code) {
+      font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
+      font-size: 0.85em;
+      line-height: 1.15;
+      padding: 0.05em 0.35em;
+      border-radius: var(--ui-radius, 4px);
+      background-color: color-mix(in srgb, var(--color-foreground) 6%, transparent);
+      color: var(--color-primary-safe, #1d5b96);
+      border: 1px solid var(--color-border, rgba(0, 0, 0, 0.1));
+   }
+
+   .dark code:not(pre code),
+   [data-theme="dark"] code:not(pre code) {
+      color: var(--color-primary, #3377bb);
+   }
+}
+
+/* TaskBoard.dc.html -- bounce-settle saat kartu kanban di-drop (hooks/useKanbanDnd.ts). */
+@keyframes cardDrop {
+   0% {
+      transform: translateY(-4px) scale(1.02);
+   }
+
+   60% {
+      transform: translateY(1px) scale(1);
+   }
+
+   100% {
+      transform: translateY(0) scale(1);
+   }
+}
+
+* {
+   box-sizing: border-box;
+}
+
+/* Semua tombol (dan label yang bertindak sebagai trigger, mis. Checkbox/Radio yang
+   membungkus <input> tersembunyi) selalu cursor: pointer -- request eksplisit 2026-07-28
+   "label atau button cursornya buat pointer, jangan ke default". Global (bukan diedit
+   manual per-komponen) supaya otomatis berlaku ke SEMUA tombol termasuk yang akan
+   ditambah nanti, tidak perlu diingat-ingat tiap bikin komponen baru. :disabled/
+   aria-disabled dikecualikan -- elemen nonaktif TETAP cursor-not-allowed/default, klik
+   memang tidak boleh terasa "bisa" secara visual. */
+button:not(:disabled):not([aria-disabled='true']),
+[role='button']:not([aria-disabled='true']),
+label:has(input:not(:disabled)) {
+   cursor: pointer;
+}
+
+
+
+/* ProgressBarWithValue -- efek komet di handle (2026-07-28): serpihan kecil menyebar ke
+   KIRI (arah ekor, berlawanan arah gerak progress ke kanan) sambil mengecil & fade, loop
+   terus-menerus dengan delay berbeda per partikel supaya trail terasa kontinyu (bukan
+   1 ledakan sekali seperti fav-particle-burst). Jarak & tinggi acak kecil (translateY
+   berbeda tiap partikel) supaya serpihannya tidak baris lurus kaku. */
+@keyframes comet-particle {
+   0% {
+      transform: translate(0, 0) scale(1);
+      opacity: 0.9;
+   }
+
+   100% {
+      transform: translate(-14px, var(--comet-y, 0px)) scale(0);
+      opacity: 0;
+   }
+}
+
+/* Fill putih + border biru (BUKAN fill biru solid) -- request eksplisit 2026-07-28: "yang
+   bordir biru, fill putih itu efek meteorid nya (partikel), bukan lingkaran nya (bola
+   utama)". z-index 1 -- request eksplisit "efeknya berada di depan bola titik" supaya
+   serpihan tidak ketutup, bola utama TIDAK diberi z-index (default auto, di belakang). */
+.comet-particle {
+   position: absolute;
+   z-index: 1;
+   border-radius: 9999px;
+   background-color: white;
+   border: 1px solid var(--color-brand);
+   pointer-events: none;
+   animation: comet-particle 0.9s ease-out infinite;
+}
+
+/* ProgressBarWithValue animation="spinning" -- awalnya marching-ants (dashed border
+   bergerak), diganti 2026-07-28 karena "jelek sekali, tidak modern sama sekali". Shimmer
+   sweep: highlight putih semi-transparan menyapu terus-menerus dari kiri ke kanan DI DALAM
+   area fill yang sudah terisi -- pola umum dipakai loading bar modern (LinkedIn dan
+   sejenisnya). background-size 200% + posisi start di luar kiri (-150%) supaya sweep mulai
+   dari off-screen, bukan muncul tiba-tiba di tengah. */
+/* opacity 0.55 -> 0.3 -- dilaporkan 2026-07-28 "terlalu mengkilat", highlight lebih subtle. */
+@keyframes shimmer-sweep {
+   from {
+      background-position: -150% 0;
+   }
+
+   to {
+      background-position: 250% 0;
+   }
+}
+
+.shimmer-sweep {
+   background-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+   background-size: 60% 100%;
+   background-repeat: no-repeat;
+   animation: shimmer-sweep 1.4s ease-in-out infinite;
+}
+
+/* Skeleton block -- dipakai skeletons.tsx (TableSkeleton/StatCardSkeleton/dst). Base
+   --color-skeleton (component color resmi, lihat definisi di atas) supaya jelas
+   terlihat "sedang loading" -- --color-muted terlalu terang (nyaris putih),
+   animate-pulse opacity dari warna sepucat itu nyaris tidak kebaca di atas Card
+   putih (dilaporkan 2026-07-29: "ga tau kalo lg loading atau skletonya").
+   Base color dipisah dari animasi -- 2 varian animasi (pulse/shimmer) dipasang
+   via class terpisah supaya developer bisa pilih lewat prop `animation` di
+   skeletons.tsx (dilaporkan 2026-07-29: shimmer "kayak metal/kilat", terlalu
+   seragam karena semua elemen sweep bareng di detik yang sama -- pulse jadi
+   default yang lebih tenang, shimmer opsional). */
+.skeleton-block {
+   background-color: var(--color-skeleton);
+}
+
+/* Pulse -- opacity naik-turun perlahan ("napas"), TIDAK ada gerakan sweep sama
+   sekali. Default paling umum dipakai (mirip skeleton Facebook/LinkedIn lama). */
+@keyframes skeletonPulse {
+
+   0%,
+   100% {
+      opacity: 1;
+   }
+
+   50% {
+      opacity: 0.45;
+   }
+}
+
+.skeleton-pulse {
+   animation: skeletonPulse 1.6s ease-in-out infinite;
+   /* animation-delay di-override inline per elemen (lihat skeletons.tsx) supaya
+     tiap blok tidak "napas" bebarengan -- kesan lebih natural/tidak seragam. */
+}
+
+/* Shimmer -- efek sweep cahaya (varian lama, sekarang opsional lewat animation="shimmer").
+   Highlight DIHITUNG dari --color-skeleton sendiri (color-mix ke putih 55%) --
+   BUKAN token warna terpisah -- supaya kalau --color-skeleton diubah (theme
+   editor/rebrand), highlight otomatis ikut menyesuaikan, selalu harmonis.
+   Versi awal pakai white solid opacity 0.5, kontrasnya terlalu tinggi di atas
+   --color-skeleton, kesannya "berkilau metal" (dilaporkan 2026-07-29) -- warna
+   campuran (bukan overlay opacity) + sweep diperlambat jauh lebih lembut. */
+.skeleton-shimmer {
+   background-image: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-skeleton) 45%, white), transparent);
+   background-size: 60% 100%;
+   background-repeat: no-repeat;
+   animation: shimmer-sweep 2s ease-in-out infinite;
+}
+
+/*  ScrollWheel/CalendarInput -- sembunyikan scrollbar wheel picker. */
+.hide-scrollbar::-webkit-scrollbar {
+   display: none;
+}
+
+.hide-scrollbar {
+   -ms-overflow-style: none;
+   scrollbar-width: none;
+}
+
+/* FileInput (dropzone) preview -- pola checkerboard standar industri (Figma/Photoshop) untuk
+   preview gambar/video transparan atau berwarna senada BG. Fix 2026-07-28: bingkai solid putih
+   TIDAK cukup -- gambar/PNG dengan warna dominan putih/abu terang (mis. logo abu-abu) tetap
+   "menyatu" dengan card putih di sekitarnya, terkesan tidak ada file ter-upload. Checkerboard
+   menjamin kontras tepi gambar selalu terlihat APAPUN warna dominan file-nya, tanpa perlu
+   analisis pixel/kontras gambar (yang jauh lebih kompleks & tidak perlu untuk kasus ini). */
+.checkerboard-bg {
+   background-image:
+      linear-gradient(45deg, #e4e4e7 25%, transparent 25%),
+      linear-gradient(-45deg, #e4e4e7 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #e4e4e7 75%),
+      linear-gradient(-45deg, transparent 75%, #e4e4e7 75%);
+   background-size: 16px 16px;
+   background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+   background-color: #fafafa;
+}
+
+/* Hide default browser password reveal icon since we use our own */
+input::-ms-reveal,
+input::-ms-clear,
+input::-webkit-credentials-auto-fill-button {
+   display: none !important;
+}
+/* Fix dimmy colors in dark mode to not be overly bright/contrasting.
+   Since engine.ts sets inline variables on :root for dimmy (which are very light),
+   we forcefully override them here in .deweb-dark-scope using color-mix. */
+  :root.deweb-dark-scope, :root.dark, html.deweb-dark-scope, html.dark, .deweb-dark-scope, .deweb-dark-scope-portal {
+    --color-background: var(--color-dark, #09090b);
+    --color-card: var(--color-zinc-dark, #18181b);
+    --color-input: var(--color-zinc, #27272a);
+    --color-tooltip: var(--color-dark, #09090b);
+    --color-muted: var(--color-zinc, #27272a);
+    --color-secondary: var(--color-zinc, #27272a);
+    --color-secondary-foreground: var(--color-dark-foreground, #fafafa);
+    
+    --color-foreground: var(--color-dark-foreground, #fafafa);
+    --color-background-foreground: var(--color-dark-foreground, #fafafa);
+    --color-card-foreground: var(--color-dark-foreground, #fafafa);
+    --color-input-foreground: var(--color-dark-foreground, #fafafa);
+    --color-tooltip-foreground: var(--color-dark-foreground, #fafafa);
+    --color-text-color: color-mix(in srgb, var(--color-dark-foreground, #fafafa) 80%, transparent);
+    --color-muted-foreground: color-mix(in srgb, var(--color-dark-foreground, #fafafa) 70%, transparent);
+    
+    --color-border: color-mix(in srgb, var(--color-dark-foreground, #fafafa) 8%, transparent);
+    --color-border-field-low: color-mix(in srgb, var(--color-dark-foreground, #fafafa) 5%, transparent);
+    --color-border-field-normal: color-mix(in srgb, var(--color-dark-foreground, #fafafa) 12%, transparent);
+    --color-border-field-high: color-mix(in srgb, var(--color-dark-foreground, #fafafa) 20%, transparent);
+    --color-border-hover: color-mix(in srgb, var(--color-dark-foreground, #fafafa) 25%, transparent);
+    --ui-border-input: color-mix(in srgb, var(--color-dark-foreground, #fafafa) 14%, transparent);
+
+    --color-primary-dimmy: color-mix(in srgb, var(--color-primary) 40%, transparent) !important;
+    --color-primary-text: var(--color-primary-light) !important;
+    --color-secondary-dimmy: color-mix(in srgb, var(--color-secondary) 40%, transparent) !important;
+    --color-secondary-text: var(--color-secondary-light) !important;
+    --color-accent-dimmy: color-mix(in srgb, var(--color-accent) 40%, transparent) !important;
+    --color-accent-text: var(--color-accent-light) !important;
+    --color-danger-dimmy: color-mix(in srgb, var(--color-danger) 40%, transparent) !important;
+    --color-danger-text: var(--color-danger-light) !important;
+    --color-success-dimmy: color-mix(in srgb, var(--color-success) 40%, transparent) !important;
+    --color-success-text: var(--color-success-light) !important;
+    --color-warning-dimmy: color-mix(in srgb, var(--color-warning) 40%, transparent) !important;
+    --color-warning-text: var(--color-warning-light) !important;
+    --color-info-dimmy: color-mix(in srgb, var(--color-info) 40%, transparent) !important;
+    --color-info-text: var(--color-info-light) !important;
+  }
+
+
+@layer base {
+  /* Box Fallbacks */
+  :root {
+    --ui-radius-sm: 6px;
+    --ui-radius-md: 8px;
+    --ui-radius-lg: 12px;
+    --ui-radius-xl: 16px;
+    --ui-btn-radius: var(--ui-button-radius, var(--ui-radius-md, 8px));
+    --ui-input-radius: var(--ui-radius-md, 8px);
+    
+    --ui-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.06);
+    --ui-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+    --ui-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.06);
+    
+    --ui-border-input: color-mix(in srgb, var(--color-foreground) 14%, transparent);
+
+    /* Motion Engine Speed & Easing Tokens (0 - 10 Scale) */
+    --motion-dur-none: 0ms;
+    --motion-dur-instant: 75ms;
+    --motion-dur-fast: 150ms;
+    --motion-dur-normal: 250ms;
+    --motion-dur-slow: 450ms;
+    --motion-dur-gentle: 700ms;
+
+    --motion-ease-natural: cubic-bezier(0.16, 1, 0.3, 1);
+    --motion-ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    --motion-ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --motion-ease-linear: linear;
+
+    --motion-speed: var(--motion-dur-normal);
+    --motion-ease: var(--motion-ease-natural);
+  }
+}
+
+/* 
+ * -------------------------------------------------------------
+ * Enforce Global Animation Config
+ * -------------------------------------------------------------
+ * Memastikan Tailwind classes seperti transition-all mengikuti konfigurasi Styler
+ */
+@layer utilities {
+  .transition-all, .transition-colors, .transition-transform, .transition-opacity, .transition {
+    transition-duration: var(--ui-animation-speed, 200ms) !important;
+    transition-timing-function: var(--ui-animation-timing, ease-out) !important;
+  }
+}
+
+/* Animated wrapper animations (Outside layer utilities so they don't get purged due to dynamic class names) */
+.deweb-anim-zoom {
+  animation: action-zoom var(--anim-duration, 400ms) cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes action-zoom {
+  0% { transform: scale(1); opacity: 1; }
+  40% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.deweb-anim-bounce {
+  animation: action-bounce var(--anim-duration, 600ms) ease-in-out;
+}
+@keyframes action-bounce {
+  0% { transform: translateY(0); }
+  20% { transform: translateY(-10px); }
+  40% { transform: translateY(0); }
+  60% { transform: translateY(-4px); }
+  75% { transform: translateY(0); }
+  85% { transform: translateY(-2px); }
+  100% { transform: translateY(0); }
+}
+
+.deweb-anim-spin {
+  animation: action-spin var(--anim-duration, 600ms) cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes action-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(720deg); }
+}
+
+.deweb-anim-drop {
+  animation: action-drop var(--anim-duration, 400ms) cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes action-drop {
+  0% { transform: translateY(-20px); opacity: 0; }
+  60% { transform: translateY(5px); opacity: 1; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.deweb-anim-shake {
+  animation: action-shake var(--anim-duration, 400ms) ease-in-out;
+}
+@keyframes action-shake {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-15deg); }
+  40% { transform: rotate(15deg); }
+  60% { transform: rotate(-15deg); }
+  80% { transform: rotate(15deg); }
+}
+
+.deweb-anim-dip {
+  animation: action-dip var(--anim-duration, 600ms) ease-in-out;
+}
+@keyframes action-dip {
+  0% { transform: translateY(0); }
+  20% { transform: translateY(10px); }
+  40% { transform: translateY(0); }
+  60% { transform: translateY(4px); }
+  75% { transform: translateY(0); }
+  85% { transform: translateY(2px); }
+  100% { transform: translateY(0); }
+}
+
+.deweb-anim-shrink {
+  animation: action-shrink var(--anim-duration, 400ms) cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes action-shrink {
+  0% { transform: scale(1) translateY(0); }
+  40% { transform: scale(0.8) translateY(4px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+.deweb-anim-split {
+  animation: action-split var(--anim-duration, 400ms) ease-in-out;
+}
+@keyframes action-split {
+  0% { transform: scale(1) rotate(0deg); opacity: 1; }
+  20% { transform: scale(1.1) rotate(-10deg); opacity: 0.8; }
+  50% { transform: scale(0.8) rotate(15deg) translateY(2px); opacity: 0.5; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* Particles for sparkle */
+.deweb-anim-sparkle {
+  animation: action-zoom var(--anim-duration, 400ms) cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.deweb-anim-sparkle .sparkle-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background-color: currentColor;
+  border-radius: 50%;
+  animation: sparkle-shoot var(--anim-duration, 500ms) ease-out forwards;
+}
+.deweb-anim-sparkle .p1 { --shoot-angle: 0deg; }
+.deweb-anim-sparkle .p2 { --shoot-angle: 45deg; }
+.deweb-anim-sparkle .p3 { --shoot-angle: 90deg; }
+.deweb-anim-sparkle .p4 { --shoot-angle: 135deg; }
+.deweb-anim-sparkle .p5 { --shoot-angle: 180deg; }
+.deweb-anim-sparkle .p6 { --shoot-angle: 225deg; }
+.deweb-anim-sparkle .p7 { --shoot-angle: 270deg; }
+.deweb-anim-sparkle .p8 { --shoot-angle: 315deg; }
+
+@keyframes sparkle-shoot {
+  0% { transform: rotate(var(--shoot-angle)) translateY(0) scale(1); opacity: 1; }
+  100% { transform: rotate(var(--shoot-angle)) translateY(-20px) scale(0); opacity: 0; }
+}
+
+/* Particles for confetti */
+.deweb-anim-confetti {
+  animation: action-bounce var(--anim-duration, 500ms) ease-in-out;
+}
+.deweb-anim-confetti .confetti-particle {
+  position: absolute;
+  width: 6px;
+  height: 4px;
+  border-radius: 2px;
+  animation: confetti-shoot var(--anim-duration, 600ms) ease-out forwards;
+}
+.deweb-anim-confetti .c1 { background-color: var(--color-danger); --shoot-angle: 15deg; }
+.deweb-anim-confetti .c2 { background-color: var(--color-primary); --shoot-angle: 75deg; }
+.deweb-anim-confetti .c3 { background-color: var(--color-success); --shoot-angle: 135deg; }
+.deweb-anim-confetti .c4 { background-color: var(--color-warning); --shoot-angle: 195deg; }
+.deweb-anim-confetti .c5 { background-color: var(--color-info); --shoot-angle: 255deg; }
+.deweb-anim-confetti .c6 { background-color: var(--color-brand, #3377bb); --shoot-angle: 315deg; }
+
+@keyframes confetti-shoot {
+  0% { transform: rotate(var(--shoot-angle)) translateY(0) scale(1); opacity: 1; }
+  50% { opacity: 1; }
+  100% { transform: rotate(var(--shoot-angle)) translateY(-35px) scale(0); opacity: 0; }
+}
+
+/* Animated Icon Button Auto Styling (replaces ActionIcon) */
+.deweb-animated-icon-btn {
+  border-radius: 9999px;
+  padding: 0.5rem;
+  transition: background-color 200ms ease-out, color 200ms ease-out, fill 200ms ease-out;
+}
+
+/* Inactive */
+.deweb-animated-icon-btn.inactive {
+  color: var(--color-muted-foreground);
+  fill: transparent;
+  background-color: transparent;
+}
+.deweb-animated-icon-btn.inactive:hover {
+  background-color: color-mix(in srgb, var(--color-foreground) 8%, transparent);
+  color: var(--color-foreground);
+}
+
+/* Active Theme: Danger */
+.deweb-animated-icon-btn.active-danger {
+  color: var(--color-danger);
+  fill: color-mix(in srgb, var(--color-danger) 25%, transparent);
+  background-color: color-mix(in srgb, var(--color-danger) 10%, transparent);
+}
+.deweb-animated-icon-btn.active-danger:hover {
+  background-color: color-mix(in srgb, var(--color-danger) 18%, transparent);
+}
+
+/* Active Theme: Primary */
+.deweb-animated-icon-btn.active-primary {
+  color: var(--color-primary);
+  fill: color-mix(in srgb, var(--color-primary) 25%, transparent);
+  background-color: color-mix(in srgb, var(--color-primary) 10%, transparent);
+}
+.deweb-animated-icon-btn.active-primary:hover {
+  background-color: color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+/* Active Theme: Success */
+.deweb-animated-icon-btn.active-success {
+  color: var(--color-success);
+  fill: color-mix(in srgb, var(--color-success) 25%, transparent);
+  background-color: color-mix(in srgb, var(--color-success) 10%, transparent);
+}
+.deweb-animated-icon-btn.active-success:hover {
+  background-color: color-mix(in srgb, var(--color-success) 18%, transparent);
+}
+
+/* Active Theme: Warning */
+.deweb-animated-icon-btn.active-warning {
+  color: var(--color-warning);
+  fill: color-mix(in srgb, var(--color-warning) 25%, transparent);
+  background-color: color-mix(in srgb, var(--color-warning) 10%, transparent);
+}
+.deweb-animated-icon-btn.active-warning:hover {
+  background-color: color-mix(in srgb, var(--color-warning) 18%, transparent);
+}
+
+/* Active Theme: Info */
+.deweb-animated-icon-btn.active-info {
+  color: var(--color-info);
+  fill: color-mix(in srgb, var(--color-info) 25%, transparent);
+  background-color: color-mix(in srgb, var(--color-info) 10%, transparent);
+}
+.deweb-animated-icon-btn.active-info:hover {
+  background-color: color-mix(in srgb, var(--color-info) 18%, transparent);
+}
+
+/* Active Theme: Default */
+.deweb-animated-icon-btn.active-default {
+  color: var(--color-foreground);
+  fill: color-mix(in srgb, var(--color-foreground) 25%, transparent);
+  background-color: color-mix(in srgb, var(--color-foreground) 10%, transparent);
+}
+.deweb-animated-icon-btn.active-default:hover {
+  background-color: color-mix(in srgb, var(--color-foreground) 18%, transparent);
+}
+
+/* Variants */
+.deweb-animated-icon-btn.variant-ghost {
+  background-color: transparent !important;
+}
+.deweb-animated-icon-btn.variant-outline {
+  background-color: transparent !important;
+  border: 1px solid currentColor;
+}
+.deweb-animated-icon-btn.variant-outline.inactive {
+  border-color: var(--color-border);
+}
+
+/* Button Ripple Effect */
+@keyframes deweb-ripple-anim {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+.deweb-ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: deweb-ripple-anim 600ms linear;
+  background-color: currentColor;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+/* Dropdown Animations (Library) */
+@keyframes deweb-dropdown-slide-down {
+  from { opacity: 0; translate: 0 -8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes deweb-dropdown-slide-up {
+  from { opacity: 0; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes deweb-dropdown-zoom {
+  from { opacity: 0; scale: 0.95; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes deweb-dropdown-bounce-down {
+  from { opacity: 0; translate: 0 -32px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes deweb-dropdown-bounce-up {
+  from { opacity: 0; translate: 0 32px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes deweb-dropdown-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.deweb-anim-slide-down { animation: deweb-dropdown-slide-down var(--ui-animation-speed, 200ms) var(--ui-animation-timing, cubic-bezier(0.16, 1, 0.3, 1)) forwards; }
+.deweb-anim-slide-up { animation: deweb-dropdown-slide-up var(--ui-animation-speed, 200ms) var(--ui-animation-timing, cubic-bezier(0.16, 1, 0.3, 1)) forwards; }
+.deweb-anim-zoom { animation: deweb-dropdown-zoom var(--ui-animation-speed, 200ms) var(--ui-animation-timing, cubic-bezier(0.16, 1, 0.3, 1)) forwards; }
+.deweb-anim-bounce-down { animation: deweb-dropdown-bounce-down 500ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.deweb-anim-bounce-up { animation: deweb-dropdown-bounce-up 500ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.deweb-anim-fade { animation: deweb-dropdown-fade var(--ui-animation-speed, 200ms) var(--ui-animation-timing, ease) forwards; }
+
+/* Pattern Overlays & Frosted Glass Surfaces */
+.bg-pattern-dot,
+.bg-pattern-grid,
+.bg-pattern-orbit,
+.bg-pattern-diagonal,
+.bg-pattern-cross,
+.bg-pattern-checker,
+.bg-pattern-waves,
+.bg-pattern-wave,
+.bg-pattern-spotlight {
+  position: relative;
+}
+
+.bg-pattern-dot::before,
+.bg-pattern-grid::before,
+.bg-pattern-orbit::before,
+.bg-pattern-diagonal::before,
+.bg-pattern-cross::before,
+.bg-pattern-checker::before,
+.bg-pattern-waves::before,
+.bg-pattern-wave::before,
+.bg-pattern-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-pattern-dot::before {
+  background-image: radial-gradient(color-mix(in srgb, currentColor 24%, transparent) 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+}
+
+.bg-pattern-grid::before {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, currentColor 14%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, currentColor 14%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-pattern-orbit::before {
+  background-image: repeating-radial-gradient(
+    circle at 50% 50%,
+    transparent 0,
+    transparent 34px,
+    color-mix(in srgb, currentColor 15%, transparent) 35px,
+    transparent 36px
+  );
+}
+
+.bg-pattern-diagonal::before {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 12px,
+    color-mix(in srgb, currentColor 12%, transparent) 12px,
+    color-mix(in srgb, currentColor 12%, transparent) 13px
+  );
+}
+
+.bg-pattern-cross::before {
+  background-image:
+    repeating-linear-gradient(45deg, color-mix(in srgb, currentColor 10%, transparent) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(-45deg, color-mix(in srgb, currentColor 10%, transparent) 0 1px, transparent 1px 16px);
+}
+
+.bg-pattern-checker::before {
+  background-image: repeating-conic-gradient(
+    color-mix(in srgb, currentColor 8%, transparent) 0% 25%,
+    transparent 0% 50%
+  );
+  background-size: 28px 28px;
+}
+
+.bg-pattern-waves::before {
+  background-image:
+    radial-gradient(circle at 100% 50%, transparent 20%, color-mix(in srgb, currentColor 12%, transparent) 21%, color-mix(in srgb, currentColor 12%, transparent) 24%, transparent 25%),
+    radial-gradient(circle at 0% 50%, transparent 20%, color-mix(in srgb, currentColor 12%, transparent) 21%, color-mix(in srgb, currentColor 12%, transparent) 24%, transparent 25%);
+  background-size: 36px 36px;
+}
+
+.bg-pattern-wave::before {
+  background-color: color-mix(in srgb, currentColor 18%, transparent);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='24' viewBox='0 0 80 24'%3E%3Cpath d='M0 12 Q 20 0, 40 12 T 80 12' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='24' viewBox='0 0 80 24'%3E%3Cpath d='M0 12 Q 20 0, 40 12 T 80 12' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E");
+  -webkit-mask-size: 80px 24px;
+  mask-size: 80px 24px;
+}
+
+.bg-pattern-spotlight::before {
+  background-image:
+    radial-gradient(circle at 50% 35%, color-mix(in srgb, currentColor 22%, transparent), transparent 65%),
+    radial-gradient(color-mix(in srgb, currentColor 14%, transparent) 1px, transparent 1px);
+  background-size: 100% 100%, 14px 14px;
+}
+
+.surface-glass {
+  background-color: color-mix(in srgb, var(--color-card) 72%, transparent);
+  color: var(--color-foreground);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
+}
+
+.surface-glass-tint {
+  background-color: color-mix(in srgb, var(--color-card) 88%, transparent);
+  color: var(--color-foreground);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid color-mix(in srgb, var(--color-border) 75%, transparent);
+}
